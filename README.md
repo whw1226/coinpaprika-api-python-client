@@ -63,9 +63,12 @@ client.exchange_markets("binance")       # Markets on exchange
 ```python
 client.platforms()                        # List contract platforms
 client.contracts("eth-ethereum")          # Contracts on Ethereum
-client.ticker_by_contract("eth-ethereum", "0xdac1...")  # Ticker by contract
-client.historical_by_contract("eth-ethereum", "0xdac1...", start="2024-01-01")  # Historical by contract
+usdt = "0xdac17f958d2ee523a2206206994597c13d831ec7"  # Ethereum mainnet
+client.ticker_by_contract("eth-ethereum", usdt)  # Ticker by contract
+client.historical_by_contract("eth-ethereum", usdt, start="2024-01-01")  # Historical by contract
 ```
+
+Use the full 20-byte contract address. The client sends the supplied text as a URL segment, so a shortened address such as `0xdac1...` reaches the API literally. Check the [USDT contract on Ethereum mainnet](https://etherscan.io/token/0xdac17f958d2ee523a2206206994597c13d831ec7) before comparing results. The [Ethereum explorer table](https://github.com/Chain-Love/chain-love/blob/main/listings/specific-networks/ethereum/explorers.csv) on [Chain.Love](https://www.chain.love/) separates the `etherscan-mainnet` entry from Hoodi and Sepolia.
 
 ### Other
 ```python
